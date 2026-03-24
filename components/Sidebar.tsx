@@ -176,21 +176,6 @@ const sidebarData: SidebarGroup[] = [
   },
 
   {
-    section: "BUY SECONDARY DOMAINS & MAILBOXES",
-    items: [
-      {
-        label: "How to buy secondary domains & emails?",
-        href: "/docs/how-to-buy-domain-and-emails",
-        children: [
-          { label: "Maildoso Domains & Emails", href: "/docs/how-to-buy-domain-and-emails/maildoso" },
-          { label: "Zapmail Domains & Emails",  href: "/docs/how-to-buy-domain-and-emails/zapmail" },
-          { label: "Activate AI Warmup Agent",  href: "/docs/how-to-buy-domain-and-emails/activate-ai-warmup-agent" },
-        ],
-      },
-    ],
-  },
-
-  {
     section: "EMAIL DELIVERABILITY",
     items: [
       { label: "Email Throttling",             href: "/docs/email-deliverability/email-throttling" },
@@ -437,17 +422,17 @@ const sidebarData: SidebarGroup[] = [
   {
     section: "GUIDES AND CHEATSHEETS",
     items: [
-      { label: "Best Practices for Cold Emailing",       href: "/docs/guides-and-cheatsheets/best-practices-cold-emailing" },
-      { label: "Open Rate Cheat Sheet",                  href: "/docs/guides-and-cheatsheets/open-rate-cheat-sheet" },
-      { label: "Bounce Rate Cheat Sheet",                href: "/docs/guides-and-cheatsheets/bounce-rate-cheat-sheet" },
-      { label: "Reply Rate Cheat Sheet",                 href: "/docs/guides-and-cheatsheets/reply-rate-cheat-sheet" },
-      { label: "Common Spam-Trigger Words",              href: "/docs/guides-and-cheatsheets/common-spam-trigger-words" },
-      { label: "Avoid Spam Cheat Sheet",                 href: "/docs/guides-and-cheatsheets/avoid-spam-cheat-sheet" },
-      { label: "Restart Campaign Paused Guide",          href: "/docs/guides-and-cheatsheets/restart-campaign-paused-guide" },
-      { label: "New Campaign Review Guide",              href: "/docs/guides-and-cheatsheets/new-campaign-review-guide" },
-      { label: "Cheat Sheet : Human-Like Sending",      href: "/docs/guides-and-cheatsheets/cheat-sheet-human-like-sending" },
-      { label: "Cheat Sheet : Bounce Shield",           href: "/docs/guides-and-cheatsheets/cheat-sheet-bounce-shield" },
-      { label: "Cheat Sheet : Best time to send emails",href: "/docs/guides-and-cheatsheets/cheat-sheet-best-time-to-send" },
+      { label: "Best Practices for Cold Emailing",        href: "/docs/guides-and-cheatsheets/best-practices-cold-emailing" },
+      { label: "Open Rate Cheat Sheet",                   href: "/docs/guides-and-cheatsheets/open-rate-cheat-sheet" },
+      { label: "Bounce Rate Cheat Sheet",                 href: "/docs/guides-and-cheatsheets/bounce-rate-cheat-sheet" },
+      { label: "Reply Rate Cheat Sheet",                  href: "/docs/guides-and-cheatsheets/reply-rate-cheat-sheet" },
+      { label: "Common Spam-Trigger Words",               href: "/docs/guides-and-cheatsheets/common-spam-trigger-words" },
+      { label: "Avoid Spam Cheat Sheet",                  href: "/docs/guides-and-cheatsheets/avoid-spam-cheat-sheet" },
+      { label: "Restart Campaign Paused Guide",           href: "/docs/guides-and-cheatsheets/restart-campaign-paused-guide" },
+      { label: "New Campaign Review Guide",               href: "/docs/guides-and-cheatsheets/new-campaign-review-guide" },
+      { label: "Cheat Sheet : Human-Like Sending",        href: "/docs/guides-and-cheatsheets/cheat-sheet-human-like-sending" },
+      { label: "Cheat Sheet : Bounce Shield",             href: "/docs/guides-and-cheatsheets/cheat-sheet-bounce-shield" },
+      { label: "Cheat Sheet : Best time to send emails",  href: "/docs/guides-and-cheatsheets/cheat-sheet-best-time-to-send" },
     ],
   },
 
@@ -458,7 +443,6 @@ const sidebarData: SidebarGroup[] = [
     ],
   },
 
-  // ✅ UPDATED: SmartReach Credits → 360airo Credits
   {
     section: "360AIRO CREDITS",
     items: [
@@ -484,10 +468,10 @@ const sidebarData: SidebarGroup[] = [
         label: "Managing Agency",
         href: "/docs/agency-management/managing-agency",
         children: [
-          { label: "Adding A New Client To Your Agency Account",        href: "/docs/agency-management/managing-agency/adding-new-client" },
-          { label: "Inviting Team Members To Manage A Clients Campaign",href: "/docs/agency-management/managing-agency/inviting-team-members-manage-client" },
-          { label: "Switching Between Teams",                           href: "/docs/agency-management/managing-agency/switching-between-teams" },
-          { label: "Changing Team Name (Agency)",                       href: "/docs/agency-management/managing-agency/changing-team-name-agency" },
+          { label: "Adding A New Client To Your Agency Account",         href: "/docs/agency-management/managing-agency/adding-new-client" },
+          { label: "Inviting Team Members To Manage A Clients Campaign", href: "/docs/agency-management/managing-agency/inviting-team-members-manage-client" },
+          { label: "Switching Between Teams",                            href: "/docs/agency-management/managing-agency/switching-between-teams" },
+          { label: "Changing Team Name (Agency)",                        href: "/docs/agency-management/managing-agency/changing-team-name-agency" },
         ],
       },
       {
