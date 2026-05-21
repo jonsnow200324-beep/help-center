@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
-type LeafItem = { label: string; href: string; };
-type ChildItem = { label: string; href: string; children?: LeafItem[]; };
-type SidebarNavItem = { label: string; href: string; children?: ChildItem[]; };
-type SidebarGroup = { section: string; items: SidebarNavItem[]; };
+type LeafItem       = { label: string; href: string };
+type ChildItem      = { label: string; href: string; children?: LeafItem[] };
+type SidebarNavItem = { label: string; href: string; children?: ChildItem[] };
+type SidebarGroup   = { section: string; items: SidebarNavItem[] };
+
+// ─── Data ─────────────────────────────────────────────────────────────────────
 
 const sidebarData: SidebarGroup[] = [
   {
@@ -81,7 +83,7 @@ const sidebarData: SidebarGroup[] = [
         href: "/docs/channel-setup",
         children: [
           {
-            label: "Email account setup",
+            label: "Email Account Setup",
             href: "/docs/channel-setup/email-account-setup",
             children: [
               { label: "Connect Google Workspace via O-Auth",                        href: "/docs/channel-setup/email-account-setup/connect-google-workspace-oauth" },
@@ -91,9 +93,9 @@ const sidebarData: SidebarGroup[] = [
               { label: "Configure SMTP/IMAP Accounts (Bulk Upload Emails via CSV)", href: "/docs/channel-setup/email-account-setup/configure-smtp-imap-bulk" },
               { label: "Connect SendGrid",                                           href: "/docs/channel-setup/email-account-setup/connect-sendgrid" },
               { label: "Connect Mailgun",                                            href: "/docs/channel-setup/email-account-setup/connect-mailgun" },
-              { label: "Connect rediff account to SmartReach.io",                   href: "/docs/channel-setup/email-account-setup/connect-rediff" },
-              { label: "Connect NameCheap account to SmartReach.io",                href: "/docs/channel-setup/email-account-setup/connect-namecheap" },
-              { label: "Connect your Amazon SES with SmartReach.io",                href: "/docs/channel-setup/email-account-setup/connect-amazon-ses" },
+              { label: "Connect Rediff Account to 360airo",                         href: "/docs/channel-setup/email-account-setup/connect-rediff" },
+              { label: "Connect NameCheap Account to 360airo",                      href: "/docs/channel-setup/email-account-setup/connect-namecheap" },
+              { label: "Connect Your Amazon SES with 360airo",                      href: "/docs/channel-setup/email-account-setup/connect-amazon-ses" },
               { label: "Exchange",                                                   href: "/docs/channel-setup/email-account-setup/exchange" },
             ],
           },
@@ -105,22 +107,22 @@ const sidebarData: SidebarGroup[] = [
             ],
           },
           {
-            label: "LinkedIn account setup",
+            label: "LinkedIn Account Setup",
             href: "/docs/channel-setup/linkedin-account-setup",
             children: [
-              { label: "LinkedIn automation",                 href: "/docs/channel-setup/linkedin-account-setup/linkedin-automation" },
-              { label: "LinkedIn semi-automation (Co-pilot)", href: "/docs/channel-setup/linkedin-account-setup/linkedin-semi-automation" },
+              { label: "LinkedIn Automation",                  href: "/docs/channel-setup/linkedin-account-setup/linkedin-automation" },
+              { label: "LinkedIn Semi-Automation (Co-pilot)",  href: "/docs/channel-setup/linkedin-account-setup/linkedin-semi-automation" },
             ],
           },
           {
-            label: "Calling setup",
+            label: "Calling Setup",
             href: "/docs/channel-setup/calling-setup",
             children: [
               { label: "Calling Setup Guide", href: "/docs/channel-setup/calling-setup/guide" },
             ],
           },
           {
-            label: "WhatsApp Account setup",
+            label: "WhatsApp Account Setup",
             href: "/docs/channel-setup/whatsapp-account-setup",
             children: [
               { label: "WhatsApp Content Setup", href: "/docs/channel-setup/whatsapp-account-setup/whatsapp-content-setup" },
@@ -130,19 +132,19 @@ const sidebarData: SidebarGroup[] = [
             label: "Email Troubleshoot",
             href: "/docs/channel-setup/email-troubleshoot",
             children: [
-              { label: "Unlimited Email Accounts",                                                                     href: "/docs/channel-setup/email-troubleshoot/unlimited-email-accounts" },
-              { label: "Finding Your SendGrid API Key",                                                                href: "/docs/channel-setup/email-troubleshoot/sendgrid-api-key" },
-              { label: "Setup Mailgun",                                                                                href: "/docs/channel-setup/email-troubleshoot/setup-mailgun" },
-              { label: "Setup New Domain In SendGrid",                                                                 href: "/docs/channel-setup/email-troubleshoot/setup-new-domain-sendgrid" },
-              { label: 'Microsoft emails getting rejected with "550 5.4.1" Error',                                    href: "/docs/channel-setup/email-troubleshoot/microsoft-550-error" },
-              { label: "Microsoft Consent Approval",                                                                   href: "/docs/channel-setup/email-troubleshoot/microsoft-consent-approval" },
-              { label: "How to Authenticate SMTP for Microsoft accounts - Purchased directly through Microsoft 365?", href: "/docs/channel-setup/email-troubleshoot/authenticate-smtp-microsoft" },
-              { label: "Microsoft 365 - Resolution for Bad Outbound Senders",                                         href: "/docs/channel-setup/email-troubleshoot/microsoft-365-bad-outbound-senders" },
-              { label: "Common Issues With Microsoft 365 Emails",                                                     href: "/docs/channel-setup/email-troubleshoot/microsoft-365-common-issues" },
-              { label: "Change Sender Name",                                                                          href: "/docs/channel-setup/email-troubleshoot/change-sender-name" },
-              { label: "How Does SmartReach Uses Gmail APIs",                                                         href: "/docs/channel-setup/email-troubleshoot/smartreach-gmail-apis" },
-              { label: "Reconnect Google Workspace With App Specific Password",                                       href: "/docs/channel-setup/email-troubleshoot/reconnect-google-workspace" },
-              { label: "Email Integrations FAQs",                                                                     href: "/docs/channel-setup/email-troubleshoot/email-integrations-faqs" },
+              { label: "Unlimited Email Accounts",                                                                      href: "/docs/channel-setup/email-troubleshoot/unlimited-email-accounts" },
+              { label: "Finding Your SendGrid API Key",                                                                 href: "/docs/channel-setup/email-troubleshoot/sendgrid-api-key" },
+              { label: "Setup Mailgun",                                                                                 href: "/docs/channel-setup/email-troubleshoot/setup-mailgun" },
+              { label: "Setup New Domain In SendGrid",                                                                  href: "/docs/channel-setup/email-troubleshoot/setup-new-domain-sendgrid" },
+              { label: 'Microsoft Emails Getting Rejected with "550 5.4.1" Error',                                     href: "/docs/channel-setup/email-troubleshoot/microsoft-550-error" },
+              { label: "Microsoft Consent Approval",                                                                    href: "/docs/channel-setup/email-troubleshoot/microsoft-consent-approval" },
+              { label: "How to Authenticate SMTP for Microsoft Accounts - Purchased Directly Through Microsoft 365",   href: "/docs/channel-setup/email-troubleshoot/authenticate-smtp-microsoft" },
+              { label: "Microsoft 365 - Resolution for Bad Outbound Senders",                                          href: "/docs/channel-setup/email-troubleshoot/microsoft-365-bad-outbound-senders" },
+              { label: "Common Issues With Microsoft 365 Emails",                                                      href: "/docs/channel-setup/email-troubleshoot/microsoft-365-common-issues" },
+              { label: "Change Sender Name",                                                                            href: "/docs/channel-setup/email-troubleshoot/change-sender-name" },
+              { label: "How Does 360airo Use Gmail APIs",                                                              href: "/docs/channel-setup/email-troubleshoot/360airo-gmail-apis" },
+              { label: "Reconnect Google Workspace With App Specific Password",                                        href: "/docs/channel-setup/email-troubleshoot/reconnect-google-workspace" },
+              { label: "Email Integrations FAQs",                                                                      href: "/docs/channel-setup/email-troubleshoot/email-integrations-faqs" },
             ],
           },
         ],
@@ -152,7 +154,7 @@ const sidebarData: SidebarGroup[] = [
         href: "/docs/campaign-settings",
         children: [
           { label: "Schedule Email Delivery",         href: "/docs/campaign-settings/schedule-email-delivery" },
-          { label: "Prospect timezone based sending", href: "/docs/campaign-settings/prospect-timezone-sending" },
+          { label: "Prospect Timezone Based Sending", href: "/docs/campaign-settings/prospect-timezone-sending" },
           { label: "Sending Holiday Calendar",        href: "/docs/campaign-settings/sending-holiday-calendar" },
           { label: "Unsubscribe Link/Text",           href: "/docs/campaign-settings/unsubscribe-link-text" },
           { label: "Track Opens/Clicks",              href: "/docs/campaign-settings/track-opens-clicks" },
@@ -189,16 +191,16 @@ const sidebarData: SidebarGroup[] = [
       },
       { label: "ESP Matching", href: "/docs/email-deliverability/esp-matching" },
       {
-        label: "Block list",
+        label: "Block List",
         href: "/docs/email-deliverability/block-list",
         children: [
-          { label: "Global block list",           href: "/docs/email-deliverability/block-list/global-block-list" },
-          { label: "Add prospects to block list", href: "/docs/email-deliverability/block-list/add-prospects-to-block-list" },
+          { label: "Global Block List",           href: "/docs/email-deliverability/block-list/global-block-list" },
+          { label: "Add Prospects to Block List", href: "/docs/email-deliverability/block-list/add-prospects-to-block-list" },
           { label: "Domain In Blacklist",         href: "/docs/email-deliverability/block-list/domain-in-blacklist" },
         ],
       },
       { label: "Global Blacklist Monitoring AI Agent",        href: "/docs/email-deliverability/global-blacklist-monitoring" },
-      { label: "Google policy update: Disable open tracking", href: "/docs/email-deliverability/google-policy-disable-open-tracking" },
+      { label: "Google Policy Update: Disable Open Tracking", href: "/docs/email-deliverability/google-policy-disable-open-tracking" },
       { label: "Custom Tracking Domain",                      href: "/docs/email-deliverability/custom-tracking-domain" },
       {
         label: "Spintax",
@@ -208,7 +210,7 @@ const sidebarData: SidebarGroup[] = [
             label: "Spintax Best Practices",
             href: "/docs/email-deliverability/spintax/spintax-best-practices",
             children: [
-              { label: "How to Leverage the Spintax integration on SmartReach", href: "/docs/email-deliverability/spintax/spintax-best-practices/leverage-spintax-smartreach" },
+              { label: "How to Leverage Spintax in 360airo", href: "/docs/email-deliverability/spintax/spintax-best-practices/leverage-spintax-360airo" },
             ],
           },
           { label: "Spintax Format", href: "/docs/email-deliverability/spintax/spintax-format" },
@@ -232,27 +234,27 @@ const sidebarData: SidebarGroup[] = [
       { label: "SPF, DKIM, DMARC - Domain hosted on GoDaddy",   href: "/docs/spf-dkim-dmarc/godaddy" },
       { label: "SPF, DKIM, DMARC - Domain hosted on Namecheap", href: "/docs/spf-dkim-dmarc/namecheap" },
       { label: "SPF, DKIM, DMARC - Domain hosted on Hostgator", href: "/docs/spf-dkim-dmarc/hostgator" },
-      { label: "DKIM Setup In SMTP account",                     href: "/docs/spf-dkim-dmarc/dkim-smtp" },
-      { label: "Setting Up SPF For Microsoft 365 accounts",      href: "/docs/spf-dkim-dmarc/spf-microsoft-365" },
-      { label: "Setting Up DKIM For Microsoft 365 accounts",     href: "/docs/spf-dkim-dmarc/dkim-microsoft-365" },
+      { label: "DKIM Setup In SMTP Account",                     href: "/docs/spf-dkim-dmarc/dkim-smtp" },
+      { label: "Setting Up SPF For Microsoft 365 Accounts",      href: "/docs/spf-dkim-dmarc/spf-microsoft-365" },
+      { label: "Setting Up DKIM For Microsoft 365 Accounts",     href: "/docs/spf-dkim-dmarc/dkim-microsoft-365" },
     ],
   },
 
   {
     section: "LINKEDIN OUTREACH",
     items: [
-      { label: "LinkedIn outreach",                href: "/docs/linkedin-outreach/outreach" },
-      { label: "LinkedIn actions",                 href: "/docs/linkedin-outreach/actions" },
-      { label: "LinkedIn automation",              href: "/docs/linkedin-outreach/automation" },
-      { label: "LinkedIn semi-automation",         href: "/docs/linkedin-outreach/semi-automation" },
-      { label: "LinkedIn outreach best practices", href: "/docs/linkedin-outreach/best-practices" },
+      { label: "LinkedIn Outreach",                href: "/docs/linkedin-outreach/outreach" },
+      { label: "LinkedIn Actions",                 href: "/docs/linkedin-outreach/actions" },
+      { label: "LinkedIn Automation",              href: "/docs/linkedin-outreach/automation" },
+      { label: "LinkedIn Semi-Automation",         href: "/docs/linkedin-outreach/semi-automation" },
+      { label: "LinkedIn Outreach Best Practices", href: "/docs/linkedin-outreach/best-practices" },
     ],
   },
 
   {
     section: "INTEGRATIONS",
     items: [
-      { label: "Steps for using Webhooks",             href: "/docs/integrations/steps-for-using-webhooks" },
+      { label: "Steps for Using Webhooks",             href: "/docs/integrations/steps-for-using-webhooks" },
       { label: "HubSpot Integration",                  href: "/docs/integrations/hubspot-integration" },
       { label: "Salesforce Integration",               href: "/docs/integrations/salesforce-integration" },
       { label: "Zoho CRM Integration",                 href: "/docs/integrations/zoho-crm-integration" },
@@ -279,13 +281,13 @@ const sidebarData: SidebarGroup[] = [
     section: "PROSPECT MANAGEMENT",
     items: [
       { label: "Prospect Category",                href: "/docs/prospect-management/prospect-category" },
-      { label: "Add Timezone to CSV File.",        href: "/docs/prospect-management/add-timezone-to-csv" },
+      { label: "Add Timezone to CSV File",         href: "/docs/prospect-management/add-timezone-to-csv" },
       { label: "Duplicate Prospect Detection",     href: "/docs/prospect-management/duplicate-prospect-detection" },
       { label: "Prospect Filters",                 href: "/docs/prospect-management/prospect-filters" },
       { label: "Prospect History/Timeline",        href: "/docs/prospect-management/prospect-history-timeline" },
       { label: "Prospect Actions: Reply Handling", href: "/docs/prospect-management/prospect-actions-reply-handling" },
       { label: "Change Prospect Ownership",        href: "/docs/prospect-management/change-prospect-ownership" },
-      { label: "Assign tags to prospects",         href: "/docs/prospect-management/assign-tags-to-prospects" },
+      { label: "Assign Tags to Prospects",         href: "/docs/prospect-management/assign-tags-to-prospects" },
     ],
   },
 
@@ -309,12 +311,12 @@ const sidebarData: SidebarGroup[] = [
     section: "COLD CALLING OUTREACH",
     items: [
       { label: "Calling",                                href: "/docs/cold-calling-outreach/calling" },
-      { label: "Making calls through SmartReach",        href: "/docs/cold-calling-outreach/making-calls-through-smartreach" },
+      { label: "Making Calls Through 360airo",           href: "/docs/cold-calling-outreach/making-calls-through-360airo" },
       { label: "Other Calling Functionalities",          href: "/docs/cold-calling-outreach/other-calling-functionalities" },
-      { label: "Countries with no calling restrictions", href: "/docs/cold-calling-outreach/countries-no-calling-restrictions" },
-      { label: "Call recording",                         href: "/docs/cold-calling-outreach/call-recording" },
+      { label: "Countries with No Calling Restrictions", href: "/docs/cold-calling-outreach/countries-no-calling-restrictions" },
+      { label: "Call Recording",                         href: "/docs/cold-calling-outreach/call-recording" },
       { label: "Call Disposition Agent",                 href: "/docs/cold-calling-outreach/call-disposition-agent" },
-      { label: "SmartReach Calling FAQs",                href: "/docs/cold-calling-outreach/smartreach-calling-faqs" },
+      { label: "360airo Calling FAQs",                   href: "/docs/cold-calling-outreach/360airo-calling-faqs" },
     ],
   },
 
@@ -330,14 +332,14 @@ const sidebarData: SidebarGroup[] = [
     section: "PERSONALIZATION",
     items: [
       {
-        label: "A/B Testing In SmartReach.io",
-        href: "/docs/personalization/ab-testing-smartreach",
+        label: "A/B Testing in 360airo",
+        href: "/docs/personalization/ab-testing-360airo",
         children: [
           {
             label: "A/B Testing",
-            href: "/docs/personalization/ab-testing-smartreach/ab-testing",
+            href: "/docs/personalization/ab-testing-360airo/ab-testing",
             children: [
-              { label: "Pause A/B testing variant", href: "/docs/personalization/ab-testing-smartreach/ab-testing/pause-ab-testing-variant" },
+              { label: "Pause A/B Testing Variant", href: "/docs/personalization/ab-testing-360airo/ab-testing/pause-ab-testing-variant" },
             ],
           },
         ],
@@ -392,7 +394,7 @@ const sidebarData: SidebarGroup[] = [
   {
     section: "LEADFINDER",
     items: [
-      { label: "SmartReach's LeadFinder", href: "/docs/leadfinder/smartreach-leadfinder" },
+      { label: "Airo LeadFinder", href: "/docs/leadfinder/airo-leadfinder" },
     ],
   },
 
@@ -422,17 +424,17 @@ const sidebarData: SidebarGroup[] = [
   {
     section: "GUIDES AND CHEATSHEETS",
     items: [
-      { label: "Best Practices for Cold Emailing",        href: "/docs/guides-and-cheatsheets/best-practices-cold-emailing" },
-      { label: "Open Rate Cheat Sheet",                   href: "/docs/guides-and-cheatsheets/open-rate-cheat-sheet" },
-      { label: "Bounce Rate Cheat Sheet",                 href: "/docs/guides-and-cheatsheets/bounce-rate-cheat-sheet" },
-      { label: "Reply Rate Cheat Sheet",                  href: "/docs/guides-and-cheatsheets/reply-rate-cheat-sheet" },
-      { label: "Common Spam-Trigger Words",               href: "/docs/guides-and-cheatsheets/common-spam-trigger-words" },
-      { label: "Avoid Spam Cheat Sheet",                  href: "/docs/guides-and-cheatsheets/avoid-spam-cheat-sheet" },
-      { label: "Restart Campaign Paused Guide",           href: "/docs/guides-and-cheatsheets/restart-campaign-paused-guide" },
-      { label: "New Campaign Review Guide",               href: "/docs/guides-and-cheatsheets/new-campaign-review-guide" },
-      { label: "Cheat Sheet : Human-Like Sending",        href: "/docs/guides-and-cheatsheets/cheat-sheet-human-like-sending" },
-      { label: "Cheat Sheet : Bounce Shield",             href: "/docs/guides-and-cheatsheets/cheat-sheet-bounce-shield" },
-      { label: "Cheat Sheet : Best time to send emails",  href: "/docs/guides-and-cheatsheets/cheat-sheet-best-time-to-send" },
+      { label: "Best Practices for Cold Emailing",      href: "/docs/guides-and-cheatsheets/best-practices-cold-emailing" },
+      { label: "Open Rate Cheat Sheet",                 href: "/docs/guides-and-cheatsheets/open-rate-cheat-sheet" },
+      { label: "Bounce Rate Cheat Sheet",               href: "/docs/guides-and-cheatsheets/bounce-rate-cheat-sheet" },
+      { label: "Reply Rate Cheat Sheet",                href: "/docs/guides-and-cheatsheets/reply-rate-cheat-sheet" },
+      { label: "Common Spam-Trigger Words",             href: "/docs/guides-and-cheatsheets/common-spam-trigger-words" },
+      { label: "Avoid Spam Cheat Sheet",                href: "/docs/guides-and-cheatsheets/avoid-spam-cheat-sheet" },
+      { label: "Restart Campaign Paused Guide",         href: "/docs/guides-and-cheatsheets/restart-campaign-paused-guide" },
+      { label: "New Campaign Review Guide",             href: "/docs/guides-and-cheatsheets/new-campaign-review-guide" },
+      { label: "Cheat Sheet: Human-Like Sending",       href: "/docs/guides-and-cheatsheets/cheat-sheet-human-like-sending" },
+      { label: "Cheat Sheet: Bounce Shield",            href: "/docs/guides-and-cheatsheets/cheat-sheet-bounce-shield" },
+      { label: "Cheat Sheet: Best Time to Send Emails", href: "/docs/guides-and-cheatsheets/cheat-sheet-best-time-to-send" },
     ],
   },
 
@@ -444,50 +446,52 @@ const sidebarData: SidebarGroup[] = [
   },
 
   {
-    section: "360AIRO CREDITS",
-    items: [
-      { label: "360airo Credits", href: "/docs/smartreach-credits/360airo-credits" },
-    ],
-  },
-
-  {
     section: "TEAM MANAGEMENT",
     items: [
-      { label: "Managing Teams",                   href: "/docs/team-management/managing-teams" },
-      { label: "Adding Members To Your Team",      href: "/docs/team-management/adding-members-to-team" },
-      { label: "Changing Team Name(Non - Agency)", href: "/docs/team-management/changing-team-name-non-agency" },
-      { label: "Roles & Permissions",              href: "/docs/team-management/roles-permissions" },
-      { label: "2-Factor Authentication",          href: "/docs/team-management/2-factor-authentication" },
+      { label: "Managing Teams",                  href: "/docs/team-management/managing-teams" },
+      { label: "Adding Members To Your Team",     href: "/docs/team-management/adding-members-to-team" },
+      { label: "Changing Team Name (Non-Agency)", href: "/docs/team-management/changing-team-name-non-agency" },
+      { label: "Roles & Permissions",             href: "/docs/team-management/roles-permissions" },
+      { label: "2-Factor Authentication",         href: "/docs/team-management/2-factor-authentication" },
     ],
   },
 
   {
-    section: "AGENCY MANAGMENT",
+    section: "AGENCY MANAGEMENT",
     items: [
       {
         label: "Managing Agency",
         href: "/docs/agency-management/managing-agency",
         children: [
-          { label: "Adding A New Client To Your Agency Account",         href: "/docs/agency-management/managing-agency/adding-new-client" },
-          { label: "Inviting Team Members To Manage A Clients Campaign", href: "/docs/agency-management/managing-agency/inviting-team-members-manage-client" },
-          { label: "Switching Between Teams",                            href: "/docs/agency-management/managing-agency/switching-between-teams" },
-          { label: "Changing Team Name (Agency)",                        href: "/docs/agency-management/managing-agency/changing-team-name-agency" },
+          { label: "Adding A New Client To Your Agency Account",          href: "/docs/agency-management/managing-agency/adding-new-client" },
+          { label: "Inviting Team Members To Manage A Client's Campaign", href: "/docs/agency-management/managing-agency/inviting-team-members-manage-client" },
+          { label: "Switching Between Teams",                             href: "/docs/agency-management/managing-agency/switching-between-teams" },
+          { label: "Changing Team Name (Agency)",                         href: "/docs/agency-management/managing-agency/changing-team-name-agency" },
         ],
       },
       {
         label: "Agency Team Permissions",
         href: "/docs/agency-management/agency-team-permissions",
         children: [
-          { label: "Enable/disable Teams",  href: "/docs/agency-management/agency-team-permissions/enable-disable-teams" },
+          { label: "Enable/Disable Teams",  href: "/docs/agency-management/agency-team-permissions/enable-disable-teams" },
           { label: "Edit Role Of A Member", href: "/docs/agency-management/agency-team-permissions/edit-role-of-a-member" },
           { label: "Edit Role Permissions", href: "/docs/agency-management/agency-team-permissions/edit-role-permissions" },
         ],
       },
     ],
   },
+
+  // ── Last section — visible only when scrolled to the very bottom ──────────
+  {
+    section: "360AIRO CREDITS",
+    items: [
+      { label: "360airo Credits", href: "/docs/360airo-outreach/360airo-credits" },
+    ],
+  },
 ];
 
-// ── Level 3: Leaf Link ─────────────────────────────
+// ─── Level 3: Leaf Link ────────────────────────────────────────────────────────
+
 function LeafLink({ item, pathname }: { item: LeafItem; pathname: string }) {
   const isActive = pathname === item.href;
   return (
@@ -495,8 +499,8 @@ function LeafLink({ item, pathname }: { item: LeafItem; pathname: string }) {
       href={item.href}
       className={`block px-3 py-1.5 rounded-lg text-xs transition-all ${
         isActive
-          ? "bg-blue-600/20 text-blue-400 font-semibold"
-          : "text-slate-500 hover:text-white hover:bg-slate-800"
+          ? "bg-blue-600/20 text-blue-600 dark:text-blue-400 font-semibold"
+          : "text-slate-500 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
       }`}
     >
       {item.label}
@@ -504,7 +508,8 @@ function LeafLink({ item, pathname }: { item: LeafItem; pathname: string }) {
   );
 }
 
-// ── Level 2: Child Item ────────────────────────────
+// ─── Level 2: Child Item ───────────────────────────────────────────────────────
+
 function ChildItem({ item, pathname }: { item: ChildItem; pathname: string }) {
   const hasChildren = Array.isArray(item.children) && item.children.length > 0;
   const isLeafActive = hasChildren
@@ -520,8 +525,8 @@ function ChildItem({ item, pathname }: { item: ChildItem; pathname: string }) {
           onClick={() => setOpen((p) => !p)}
           className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs transition-all ${
             isActive || isLeafActive
-              ? "bg-blue-600/20 text-blue-400"
-              : "text-slate-400 hover:text-white hover:bg-slate-800"
+              ? "bg-blue-600/20 text-blue-600 dark:text-blue-400"
+              : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
           }`}
         >
           <span className="font-medium text-left">{item.label}</span>
@@ -530,7 +535,7 @@ function ChildItem({ item, pathname }: { item: ChildItem; pathname: string }) {
             : <ChevronRight className="w-3 h-3 flex-shrink-0" />}
         </button>
         {open && (
-          <div className="mt-0.5 ml-3 pl-3 border-l border-slate-700/60 space-y-0.5">
+          <div className="mt-0.5 ml-3 pl-3 border-l border-slate-200 dark:border-slate-700/60 space-y-0.5">
             {item.children!.map((leaf) => (
               <LeafLink key={leaf.href} item={leaf} pathname={pathname} />
             ))}
@@ -545,8 +550,8 @@ function ChildItem({ item, pathname }: { item: ChildItem; pathname: string }) {
       href={item.href}
       className={`block px-3 py-1.5 rounded-lg text-xs transition-all ${
         isActive
-          ? "bg-blue-600/20 text-blue-400 font-semibold"
-          : "text-slate-400 hover:text-white hover:bg-slate-800"
+          ? "bg-blue-600/20 text-blue-600 dark:text-blue-400 font-semibold"
+          : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
       }`}
     >
       {item.label}
@@ -554,7 +559,8 @@ function ChildItem({ item, pathname }: { item: ChildItem; pathname: string }) {
   );
 }
 
-// ── Level 1: Top Nav Item ──────────────────────────
+// ─── Level 1: Top Nav Item ─────────────────────────────────────────────────────
+
 function SidebarItem({ item, pathname }: { item: SidebarNavItem; pathname: string }) {
   const hasChildren = Array.isArray(item.children) && item.children.length > 0;
   const isChildActive = hasChildren
@@ -574,8 +580,8 @@ function SidebarItem({ item, pathname }: { item: SidebarNavItem; pathname: strin
           onClick={() => setOpen((prev) => !prev)}
           className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-all ${
             isActive || isChildActive
-              ? "bg-blue-600/20 text-blue-400"
-              : "text-slate-400 hover:text-white hover:bg-slate-800"
+              ? "bg-blue-600/20 text-blue-600 dark:text-blue-400"
+              : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
           }`}
         >
           <span className="font-medium text-left">{item.label}</span>
@@ -584,7 +590,7 @@ function SidebarItem({ item, pathname }: { item: SidebarNavItem; pathname: strin
             : <ChevronRight className="w-4 h-4 flex-shrink-0" />}
         </button>
         {open && (
-          <div className="mt-1 ml-3 pl-3 border-l border-slate-700 space-y-0.5">
+          <div className="mt-1 ml-3 pl-3 border-l border-slate-200 dark:border-slate-700 space-y-0.5">
             {item.children!.map((child) => (
               <ChildItem key={child.href} item={child} pathname={pathname} />
             ))}
@@ -599,8 +605,8 @@ function SidebarItem({ item, pathname }: { item: SidebarNavItem; pathname: strin
       href={item.href}
       className={`block px-3 py-2 rounded-lg text-sm transition-all ${
         isActive
-          ? "bg-blue-600/20 text-blue-400 font-semibold"
-          : "text-slate-400 hover:text-white hover:bg-slate-800"
+          ? "bg-blue-600/20 text-blue-600 dark:text-blue-400 font-semibold"
+          : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
       }`}
     >
       {item.label}
@@ -608,16 +614,28 @@ function SidebarItem({ item, pathname }: { item: SidebarNavItem; pathname: strin
   );
 }
 
-// ── Main Sidebar ───────────────────────────────────
+// ─── Main Sidebar ──────────────────────────────────────────────────────────────
+
 export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed top-14 left-0 w-64 h-[calc(100vh-3.5rem)] bg-slate-900 border-r border-slate-800 overflow-y-auto z-40">
-      <nav className="px-3 py-5 space-y-6">
-        {sidebarData.map((group) => (
+    <aside
+      className="fixed top-14 left-0 w-64 h-[calc(100vh-3.5rem)]
+        bg-slate-50 dark:bg-slate-900
+        border-r border-slate-200 dark:border-slate-800
+        overflow-y-auto z-40 transition-colors duration-200"
+    >
+      {/* pb-10 gives the breathing room below 360AIRO CREDITS at scroll end */}
+      <nav className="px-3 py-5 pb-10 space-y-6">
+        {sidebarData.map((group, index) => (
           <div key={group.section}>
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-widest px-3 mb-2">
+            {/* Divider line above 360AIRO CREDITS to visually separate it */}
+            {index === sidebarData.length - 1 && (
+              <div className="border-t border-slate-200 dark:border-slate-700/60 mb-6" />
+            )}
+            <p className="text-xs font-semibold uppercase tracking-widest px-3 mb-2
+              text-slate-400 dark:text-slate-500">
               {group.section}
             </p>
             <div className="space-y-0.5">
